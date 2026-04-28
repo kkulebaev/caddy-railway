@@ -5,5 +5,8 @@
 # Remember, Railway terminates TLS before it gets to Caddy.
 :8080
 
-root /www
-file_server
+basic_auth {                                                                                                                                                                       
+  {$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+}                                                                                                                                                                                  
+                                                                                                                                                                                 
+reverse_proxy {$REVERSE_PROXY_UPSTREAM}
