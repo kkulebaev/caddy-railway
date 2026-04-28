@@ -5,8 +5,13 @@
 # Remember, Railway terminates TLS before it gets to Caddy.
 :8080
 
-basic_auth {
-	{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+handle /healthz {
+	respond "ok" 200
 }
 
-reverse_proxy {$REVERSE_PROXY_UPSTREAM}
+handle {
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+	reverse_proxy {$REVERSE_PROXY_UPSTREAM}
+}
